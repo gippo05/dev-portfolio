@@ -4,581 +4,577 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 
-type FeaturedProject = {
+type Project = {
   title: string;
   subtitle: string;
-  stack: string[];
   summary: string;
+  stack: string[];
+  highlights: string[];
   image: string;
   secondaryImage?: string;
-  imageLabel: string;
-  highlights: string[];
+  implementationAngle?: string;
+  live?: string;
+  code?: string;
 };
 
-export default function PortfolioV2Homepage() {
-  const [preview, setPreview] = useState<string | null>(null);
-  const profileImage = '/Gian_Sarinas.png';
+type CaseStudy = {
+  title: string;
+  label: string;
+  summary: string;
+  problem: string;
+  role: string;
+  framework?: string[];
+  actions: string[];
+  impact: string;
+  tags: string[];
+  confidentialityNote: string;
+};
 
-  const fadeUp = {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0 }
-  };
+type StackGroup = {
+  title: string;
+  items: string[];
+};
 
-  const featuredProjects: FeaturedProject[] = [
-    {
-      title: 'TimeWise',
-      subtitle: 'Multi-tenant attendance SaaS for real businesses',
-      stack: ['Next.js', 'Supabase', 'shadcn/ui', 'Tailwind'],
-      summary:
-        'Rebuilt from MERN into a faster, more scalable SaaS with multi-tenant architecture, role-based access, leave requests, and admin attendance management.',
-      image: '/timewise-rebuilt1.jpg',
-      secondaryImage: '/timewise-rebuilt2.jpg',
-      imageLabel: 'Dashboard + Auth',
-      highlights: [
-        'Multi-tenant architecture for multiple companies',
-        'Auth and protected flows',
-        'Admin dashboard for attendance and leave management',
-        'Built to move from MVP to client onboarding'
-      ]
-    },
-    {
-      title: 'G&N Pawsentials',
-      subtitle: 'E-commerce app with checkout flow',
-      stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe'],
-      summary:
-        'A full-stack commerce experience focused on product browsing, cart management, and payments.',
-      image: '/G&N pawsentials.jpg',
-      secondaryImage: '/G&N pawsentials-admin.jpg',
-      imageLabel: 'Storefront + Admin',
-      highlights: [
-        'Stripe checkout integration',
-        'CRUD cart interactions',
-        'Responsive storefront UI'
-      ]
-    },
-    {
-      title: 'Basketball Scoreboard',
-      subtitle: 'Simple software, real-world impact',
-      stack: ['HTML', 'CSS', 'JavaScript'],
-      summary:
-        'A digital scoreboard used in a real 3v3 summer league, helping avoid the cost of buying a physical scoreboard.',
-      image: '/basketballscoreboard.jpg',
-      imageLabel: 'Real event UI',
-      highlights: ['Built for a real event', 'Interactive scoring controls', 'Buzzer feature']
-    }
-  ];
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0 }
+};
 
-  const pillars = [
-    {
-      title: 'Business-first builder',
-      text: 'I focus on apps people can actually use — internal tools, dashboards, and SaaS products with real workflows.'
-    },
-    {
-      title: 'AI-augmented delivery',
-      text: 'I use AI to accelerate execution, but I still think through architecture, flows, deployment, and product decisions.'
-    },
-    {
-      title: 'From frontend to deployment',
-      text: 'I work across UI, APIs, databases, auth, and shipping apps to production.'
-    }
-  ];
+const techStack: StackGroup[] = [
+  {
+    title: 'Frontend',
+    items: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS']
+  },
+  {
+    title: 'Backend',
+    items: ['Node.js', 'Express.js', 'Supabase', 'REST APIs']
+  },
+  {
+    title: 'Database',
+    items: ['PostgreSQL', 'MongoDB', 'SQL', 'Database optimization']
+  },
+  {
+    title: 'Infrastructure & Workflow',
+    items: ['VPS deployment', 'Git', 'GitHub', 'Environment variables', 'Deployment documentation', 'Production-readiness checks']
+  },
+  {
+    title: 'AI-Assisted Workflow',
+    items: ['AI-assisted development', 'Prompt-driven debugging', 'Code review support', 'Documentation support', 'QA/risk analysis']
+  }
+];
 
-  const stack = {
-    Frontend: ['Next.js', 'React', 'Tailwind CSS', 'shadcn/ui', 'Framer Motion'],
-    Backend: ['Node.js', 'Express', 'Supabase', 'PostgreSQL', 'MongoDB'],
-    Workflow: ['GitHub', 'Vercel', 'JWT Auth', 'Stripe', 'AI-assisted development']
-  };
-
-  const timeWiseCaseStudy = {
-    label: 'Flagship Case Study',
+const publicProjects: Project[] = [
+  {
     title: 'TimeWise',
-    subtitle: 'From a simple attendance tracker to a multi-tenant SaaS built for real companies',
-    overview:
-      'TimeWise started as a straightforward attendance system, then evolved into a more scalable SaaS product designed to support multiple businesses under one platform. The goal was to move beyond a portfolio project and build something that could realistically be onboarded, managed, and used by actual teams.',
-    links: {
-      live: 'https://timewise-dev-version.vercel.app/auth/login',
-      code: 'https://github.com/gippo05/timewise-nextjs'
-    },
-    problem: [
-      'Many small businesses still track attendance manually or through messy spreadsheets.',
-      'A single-tenant setup makes onboarding new companies inefficient and hard to scale.',
-      'Admins need one place to monitor attendance, breaks, and leave requests without unnecessary complexity.'
+    subtitle: 'Multi-tenant attendance and workforce workflow SaaS',
+    summary:
+      'TimeWise is a multi-tenant attendance and workforce workflow SaaS designed for small businesses that need a cleaner alternative to spreadsheet-based time tracking.',
+    stack: ['Next.js', 'Supabase', 'Tailwind CSS', 'shadcn/ui'],
+    highlights: [
+      'Company-based tenant separation',
+      'Supabase authentication and database',
+      'Role-aware flows',
+      'Attendance tracking',
+      'Break logging',
+      'Leave request workflow',
+      'Admin review flow',
+      'Business workflow implementation'
     ],
-    solution: [
-      'Rebuilt the product with a multi-tenant architecture so different companies can operate in isolated workspaces.',
-      'Created role-based flows for admins and employees, with protected routes and cleaner user access control.',
-      'Added attendance tracking, break logging, leave requests, and admin visibility into records and management workflows.'
+    implementationAngle:
+      'Designed around real operational workflows: onboarding a company, managing employees, tracking attendance, handling breaks, reviewing leave requests, and giving admins clearer visibility into workforce activity.',
+    image: '/timewise-rebuilt1.jpg',
+    secondaryImage: '/timewise-rebuilt2.jpg',
+    live: 'https://timewise-dev-version.vercel.app/auth/login',
+    code: 'https://github.com/gippo05/timewise-nextjs'
+  },
+  {
+    title: 'G&N Pawsentials',
+    subtitle: 'E-commerce app with checkout flow',
+    summary: 'A full-stack commerce experience focused on product browsing, cart management, admin workflows, and payments.',
+    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe'],
+    highlights: ['Stripe checkout integration', 'CRUD cart interactions', 'Responsive storefront UI', 'Admin product management'],
+    image: '/G&N pawsentials.jpg',
+    secondaryImage: '/G&N pawsentials-admin.jpg'
+  },
+  {
+    title: 'Basketball Scoreboard',
+    subtitle: 'Simple software, real-world event utility',
+    summary: 'A digital scoreboard used in a real 3v3 summer league, helping avoid the cost of buying a physical scoreboard.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    highlights: ['Built for a real event', 'Interactive scoring controls', 'Buzzer feature'],
+    image: '/basketballscoreboard.jpg'
+  }
+];
+
+const caseStudies: CaseStudy[] = [
+  {
+    title: 'Database Optimization & Resource Cost Avoidance',
+    label: 'Sanitized Professional Case Study',
+    summary:
+      'Investigated database bloat and cloud resource pressure in a production-oriented SaaS platform, then helped reduce unnecessary resource usage through database maintenance, root-cause fixes, and code optimization.',
+    problem:
+      'The application was experiencing database/storage bloat and increased cloud resource usage, creating pressure to upgrade infrastructure prematurely.',
+    role:
+      'Investigated contributing causes, supported database maintenance work, optimized inefficient code paths, and helped reduce unnecessary platform resource usage.',
+    actions: [
+      'Investigated database bloat and storage growth.',
+      'Applied database maintenance where appropriate, including VACUUM FULL.',
+      'Identified and fixed root causes contributing to unnecessary bloat/resource usage.',
+      'Optimized inefficient code paths affecting cloud instance usage.',
+      "Helped reduce pressure on the application's cloud resources."
     ],
-    architecture: [
-      'Next.js for the app structure and modern frontend delivery.',
-      'Supabase for database, authentication, and scalable backend workflows.',
-      'Tenant-aware data model using company-based separation and access rules.',
-      'UI designed for practical onboarding and daily operational use.'
+    impact:
+      'Reclaimed disk space, reduced unnecessary resource pressure, and helped avoid premature infrastructure upgrades before heavier production traffic.',
+    tags: ['PostgreSQL', 'Database Optimization', 'Performance', 'Resource Efficiency', 'Production Readiness'],
+    confidentialityNote: 'Details are generalized to protect company-specific architecture and implementation details.'
+  },
+  {
+    title: 'VPS Backend Service Deployment Workflow',
+    label: 'Sanitized Professional Case Study',
+    summary:
+      'Documented and supported a safer, repeatable deployment workflow for a VPS-hosted backend service connected to a production-oriented SaaS platform.',
+    problem:
+      'A backend service needed a clearer and more repeatable deployment process instead of relying on ad-hoc manual updates.',
+    role:
+      'Supported and documented deployment steps, verification checks, operational handover details, and rollback-aware thinking.',
+    actions: [
+      'Documented VPS deployment steps.',
+      'Clarified service update procedures.',
+      'Added post-deployment verification checks.',
+      'Included log-checking and validation steps.',
+      'Helped make the workflow easier for another developer to follow.',
+      'Added basic rollback and risk-awareness considerations.'
     ],
-    impact: [
-      'Turned a simple CRUD-style tracker into a more realistic SaaS foundation.',
-      'Made the product easier to scale for future client onboarding.',
-      'Showcases full-stack thinking across product design, auth, data structure, and real-world usability.'
+    impact:
+      'Improved deployment clarity, reduced ambiguity, and made the process more repeatable for production-readiness work.',
+    tags: ['VPS', 'Deployment', 'Backend Service', 'Documentation', 'Production Workflow'],
+    confidentialityNote: 'Service details are generalized to avoid exposing company-specific infrastructure.'
+  },
+  {
+    title: 'Risk-First Technical Audit Framework',
+    label: 'Sanitized Professional Case Study',
+    summary:
+      'Introduced a structured audit approach for reviewing features in an AI-assisted / rapidly built SaaS codebase, focusing first on the highest-risk areas: database, performance, security, integrations, and regressions.',
+    problem:
+      'Feature validation lacked a consistent starting point, which made it harder to identify production risks systematically.',
+    role:
+      'Coached another developer on how to approach technical audits using a risk-first framework instead of checking features randomly.',
+    framework: ['Database behavior', 'Performance risks', 'Security and access control', 'Integration flow', 'Regression impact', 'User/business workflow'],
+    actions: [
+      'Introduced a repeatable review framework.',
+      'Explained why database, performance, and security should be checked early.',
+      'Helped improve audit direction for SaaS feature validation.',
+      'Encouraged deeper technical reasoning instead of surface-level checking.'
     ],
-    nextSteps: [
-      'Dedicated internal onboarding panel for setting up new companies and inviting users.',
-      'Guided onboarding tooltips to improve first-time user experience.',
-      'Additional reporting and business-level management tools as the platform grows.'
-    ]
-  };
+    impact:
+      'Improved review quality, reduced blind spots, and helped create a more systematic approach to QA and technical audits.',
+    tags: ['QA', 'Technical Auditing', 'Security', 'Performance', 'Systems Thinking', 'Engineering Process'],
+    confidentialityNote: 'Details are generalized and do not include proprietary implementation details.'
+  },
+  {
+    title: 'Payment & Invoicing Integration for a SaaS Platform',
+    label: 'Sanitized Professional Case Study',
+    summary: 'Integrated payment and invoicing workflows into an existing SaaS platform to support commercial readiness.',
+    problem: 'The platform needed connected payment and invoicing flows to support monetization and business operations.',
+    role: 'Connected existing frontend/backend flows with third-party payment and invoicing systems.',
+    actions: [
+      'Integrated Stripe payment functionality.',
+      'Integrated Zoho Invoice workflows.',
+      'Connected frontend and backend payment-related flows.',
+      'Supported validation and error-handling improvements.',
+      "Helped align billing functionality with the platform's commercial-readiness goals."
+    ],
+    impact: 'Helped move the platform closer to being commercially usable by supporting revenue-related workflows.',
+    tags: ['Stripe', 'Zoho Invoice', 'Payments', 'SaaS', 'API Integration', 'Commercial Readiness'],
+    confidentialityNote: 'Details are generalized to protect company-specific business logic and implementation details.'
+  }
+];
+
+const trustSignals = [
+  'Trusted to provide technical evaluation and recommendations on infrastructure/resource decisions.',
+  'Contributed to launch-readiness and hardening work for a production-oriented SaaS/adtech platform.',
+  'Coached another developer on risk-first technical auditing.',
+  'Reduced database/resource pressure and helped avoid unnecessary infrastructure upgrades.',
+  'Strong BPO, customer-facing, and sales background before software development.'
+];
+
+const certifications = [
+  'Harvard CS50x - Introduction to Computer Science',
+  'The Complete Web Development Bootcamp - Dr. Angela Yu',
+  'Lean Six Sigma White Belt',
+  'Lean Six Sigma Yellow Belt'
+];
+
+export default function PortfolioHomepage() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudy | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+
+  const themeClass = isDarkMode ? 'theme-dark' : 'theme-light';
 
   return (
     <motion.main
-      className="min-h-screen bg-zinc-950 text-zinc-100"
+      className={`${themeClass} portfolio-shell min-h-screen`}
       initial="hidden"
       animate="visible"
-      transition={{ staggerChildren: 0.08 }}
+      transition={{ staggerChildren: 0.05 }}
     >
-      <motion.section
-        className="relative overflow-hidden border-b border-zinc-800"
-        variants={fadeUp}
-        transition={{ duration: 0.5 }}
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={() => setIsDarkMode((current) => !current)}
+        aria-pressed={isDarkMode}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.16),transparent_28%),radial-gradient(circle_at_left,rgba(168,85,247,0.14),transparent_25%)]" />
-        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="max-w-3xl">
-              <p className="mb-4 inline-flex rounded-full border border-zinc-700 bg-zinc-900/70 px-4 py-1 text-sm text-zinc-300">
-                Full-Stack Developer • SaaS • AI-augmented workflow
-              </p>
-              <h1 className="text-4xl font-semibold tracking-tight text-white md:text-6xl">
-                I build modern web apps that solve real business problems.
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                I&apos;m Gipps — a full-stack developer focused on SaaS products, internal tools, and practical systems. I build with speed, but I care about clarity, scalability, and shipping things that people actually use.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <motion.a
-                  href="#work"
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-zinc-900"
-                >
-                  View featured work
-                </motion.a>
-                <motion.a
-                  href="#contact"
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="rounded-2xl border border-zinc-700 bg-zinc-900 px-5 py-3 text-sm font-medium text-zinc-100 hover:border-zinc-500"
-                >
-                  Let&apos;s talk
-                </motion.a>
-              </div>
+        {isDarkMode ? 'Light mode' : 'Dark mode'}
+      </button>
+
+      <section className="hero-section">
+        <div className="site-container hero-grid">
+          <motion.div variants={fadeUp} className="hero-copy">
+            <p className="eyebrow">Gian Sarinas • Philippines</p>
+            <h1>I build and improve business software from workflow to deployment.</h1>
+            <p className="role-line">Full-Stack Developer • AI-Assisted SaaS Systems • Implementation & Production Workflows</p>
+            <p className="hero-subtitle">
+              Full-stack developer focused on AI-assisted SaaS systems, implementation workflows, production readiness, and solving messy operational problems.
+            </p>
+            <p className="hero-positioning">
+              I combine full-stack development, customer-facing problem-solving, systems thinking, and AI-assisted workflows to turn business requirements into reliable software.
+            </p>
+            <div className="action-row">
+              <a className="btn primary" href="#projects">
+                View Projects & Case Studies
+              </a>
+              <a className="btn secondary" href="#contact">
+                Contact Me
+              </a>
+              <a className="text-link" href="https://github.com/gippo05">
+                GitHub
+              </a>
+              <a className="text-link" href="https://www.linkedin.com/in/gian-sarinas-clssyb-353b74202/">
+                LinkedIn
+              </a>
             </div>
+          </motion.div>
 
-            <motion.div
-              className="mx-auto w-full max-w-md"
-              whileHover={{ y: -6 }}
-              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-            >
-              <div className="rounded-[32px] border border-zinc-800 bg-gradient-to-b from-zinc-900 to-black p-5 shadow-2xl shadow-black/30">
-                <div className="rounded-[28px] border border-zinc-800 bg-zinc-950 p-6">
-                  <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.12),transparent_45%),linear-gradient(to_bottom,rgba(39,39,42,1),rgba(9,9,11,1))]">
-                    <Image
-                      src={profileImage}
-                      alt="Portrait of Gipps"
-                      fill
-                      sizes="(max-width: 768px) 280px, 320px"
-                      className="object-contain object-bottom"
-                    />
-                  </div>
-                  <div className="mt-5 text-center">
-                    <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">Based in the Philippines</p>
-                    <h2 className="mt-2 text-2xl font-semibold text-white">Gian Sarinas</h2>
-                    <p className="mt-2 text-sm leading-7 text-zinc-300">
-                      Full-stack developer building practical products, SaaS workflows, and business-ready systems.
-                    </p>
-                  </div>
-                </div>
+          <motion.aside variants={fadeUp} className="identity-card">
+            <div className="portrait-wrap">
+              <Image
+                src="/1778974876026.jpg"
+                alt="Portrait of Gian Sarinas"
+                fill
+                priority
+                sizes="(max-width: 768px) 240px, 280px"
+                className="portrait-image"
+              />
+            </div>
+            <div>
+              <p className="identity-label">Full-Stack Developer</p>
+              <h2>Gian Sarinas</h2>
+              <p>Implementation-minded developer working across product flows, integrations, QA, deployment, and production-readiness work.</p>
+            </div>
+          </motion.aside>
+        </div>
+      </section>
+
+      <section className="section compact">
+        <div className="site-container proof-strip">
+          {['Production-readiness work', 'SaaS integrations', 'Database optimization', 'Deployment workflows'].map((item) => (
+            <div key={item} className="proof-pill">
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="section">
+        <div className="site-container two-column">
+          <motion.div variants={fadeUp} className="section-heading">
+            <p className="eyebrow">About</p>
+            <h2>Business context first, then technical execution.</h2>
+          </motion.div>
+          <motion.div variants={fadeUp} className="content-card prose-card">
+            <p>
+              I&apos;m a full-stack developer focused on building AI-assisted SaaS systems, production-ready workflows, and business software that solves real operational problems.
+            </p>
+            <p>
+              At AdVanced, I contribute beyond isolated feature development. My work spans frontend, backend, Supabase, third-party integrations, QA coordination, deployment workflows, infrastructure documentation, technical risk review, and production-readiness tasks.
+            </p>
+            <p>
+              Before software development, I spent years in BPO, customer-facing, and sales environments. That background trained me to communicate clearly, understand customer pain points, handle ambiguity, ask better questions, and stay calm when problems are unclear or urgent.
+            </p>
+            <p>
+              I now apply that same problem-solving mindset to software delivery, translating business needs into technical execution and helping turn messy requirements into reliable systems.
+            </p>
+            <p>
+              I&apos;m especially interested in Forward-Deployed Engineering, implementation engineering, and AI-powered business systems: working close to real users, understanding their workflows, solving high-impact problems, and shipping software that creates business value.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="experience" className="section alt-section">
+        <div className="site-container">
+          <motion.div variants={fadeUp} className="section-heading narrow">
+            <p className="eyebrow">Experience</p>
+            <h2>Production-oriented work across development, deployment, and risk review.</h2>
+          </motion.div>
+
+          <motion.article variants={fadeUp} className="timeline-card">
+            <div className="timeline-dot" />
+            <div className="timeline-topline">
+              <div>
+                <h3>Full-Stack Developer</h3>
+                <p>AdVanced</p>
               </div>
-            </motion.div>
-          </div>
+              <span>2025 - Present</span>
+            </div>
+            <p className="timeline-summary">
+              Contributing to a production-oriented SaaS/adtech platform in a cross-functional technical role spanning full-stack development, integrations, QA/risk review, database optimization, deployment workflows, technical coordination, and production-readiness work.
+            </p>
+            <ul className="detail-list">
+              <li>Integrated and connected payment and invoicing workflows using Stripe and Zoho Invoice.</li>
+              <li>Supported backend/frontend fixes and third-party integration workflows.</li>
+              <li>Helped deploy, wire, refine, and validate a VPS-hosted backend service connected to the platform.</li>
+              <li>Investigated database bloat and resource pressure, applied optimization work, and helped reduce unnecessary cloud instance usage.</li>
+              <li>Contributed to Stripe hardening, production-readiness checks, and risk-first QA review.</li>
+              <li>Coached another developer on technical auditing using a database, performance, security, integration, and regression-risk framework.</li>
+              <li>Prepared technical updates, delivery reports, and documentation to support stakeholder visibility.</li>
+            </ul>
+            <p className="confidential-note">Confidential details are generalized to protect company-specific architecture and implementation.</p>
+          </motion.article>
+        </div>
+      </section>
 
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {pillars.map((item) => (
-              <motion.div
-                key={item.title}
-                variants={fadeUp}
-                whileHover={{ y: -4, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 240, damping: 18 }}
-                className="rounded-3xl border border-zinc-800 bg-zinc-900/80 p-6 shadow-2xl shadow-black/20"
-              >
-                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-300">{item.text}</p>
-              </motion.div>
+      <section id="stack" className="section">
+        <div className="site-container">
+          <motion.div variants={fadeUp} className="section-heading narrow">
+            <p className="eyebrow">Tech Stack</p>
+            <h2>Grouped around how work actually ships.</h2>
+          </motion.div>
+          <div className="stack-grid">
+            {techStack.map((group) => (
+              <motion.article variants={fadeUp} key={group.title} className="content-card stack-card">
+                <h3>{group.title}</h3>
+                <div className="tag-list">
+                  {group.items.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        id="work"
-        className="mx-auto max-w-6xl px-6 py-20"
-        variants={fadeUp}
-        transition={{ duration: 0.5, delay: 0.05 }}
-      >
-        <div className="mb-10">
-          <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">Featured work</p>
-          <h2 className="mt-2 text-3xl font-semibold text-white md:text-4xl">Projects that show how I think and build</h2>
-        </div>
+      <section id="projects" className="section alt-section">
+        <div className="site-container">
+          <motion.div variants={fadeUp} className="section-heading narrow">
+            <p className="eyebrow">Projects & Case Studies</p>
+            <h2>Public builds plus sanitized professional implementation work.</h2>
+          </motion.div>
 
-        <div className="space-y-8">
-          {featuredProjects.map((project) => (
-            <motion.article
-              key={project.title}
-              variants={fadeUp}
-              whileHover={{ y: -6, scale: 1.01 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-              className="grid gap-6 rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 md:grid-cols-[1.2fr_0.8fr] md:p-8"
-            >
-              <div>
-                <p className="text-sm text-zinc-400">{project.subtitle}</p>
-                <h3 className="mt-2 text-2xl font-semibold text-white">{project.title}</h3>
-                <p className="mt-4 max-w-2xl leading-7 text-zinc-300">{project.summary}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((item) => (
-                    <span key={item} className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4">
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => setPreview(project.image)}
-                  className="group block w-full overflow-hidden rounded-2xl border border-zinc-800 bg-black text-left"
-                >
-                  <div className="flex items-center justify-between px-4 py-3 text-xs uppercase tracking-[0.18em] text-zinc-400">
-                    <span>{project.imageLabel}</span>
-                    <span className="rounded-full border border-zinc-700 px-2 py-1 text-[10px] text-zinc-300">Click to expand</span>
+          <div className="subsection-heading">
+            <h3>Public Projects</h3>
+          </div>
+          <div className="project-list">
+            {publicProjects.map((project) => (
+              <motion.article variants={fadeUp} key={project.title} className="project-card">
+                <div className="project-body">
+                  <p className="eyebrow">{project.subtitle}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  {project.implementationAngle && (
+                    <div className="implementation-box">
+                      <strong>Implementation Angle</strong>
+                      <span>{project.implementationAngle}</span>
+                    </div>
+                  )}
+                  <ul className="compact-list">
+                    {project.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="tag-list">
+                    {project.stack.map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
                   </div>
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    width={1200}
-                    height={760}
-                    className="h-auto w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                  />
-                </motion.button>
-
-                <div className="mt-4 grid gap-3">
-                  {project.secondaryImage ? (
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.02, y: -2 }}
-                      whileTap={{ scale: 0.99 }}
-                      onClick={() => setPreview(project.secondaryImage ?? null)}
-                      className="group flex items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900 p-3 text-left transition hover:border-zinc-600"
-                    >
-                      <div className="relative h-16 w-24 overflow-hidden rounded-xl border border-zinc-800 bg-black">
-                        <Image
-                          src={project.secondaryImage}
-                          alt={`${project.title} secondary preview`}
-                          fill
-                          sizes="96px"
-                          className="object-cover transition duration-300 group-hover:scale-[1.04]"
-                        />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-white">Secondary screen</p>
-                        <p className="mt-1 text-xs text-zinc-400">Open another view of the product</p>
-                      </div>
-                    </motion.button>
-                  ) : (
-                    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
-                      <p className="text-sm font-medium text-white">Highlights</p>
-                      <ul className="mt-3 space-y-2 text-sm text-zinc-300">
-                        {project.highlights.slice(0, 3).map((item) => (
-                          <li key={item} className="flex gap-3">
-                            <span className="mt-1.5 h-2 w-2 rounded-full bg-white" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  {(project.live || project.code) && (
+                    <div className="action-row small">
+                      {project.live && (
+                        <a className="btn primary" href={project.live}>
+                          Live demo
+                        </a>
+                      )}
+                      {project.code && (
+                        <a className="btn secondary" href={project.code}>
+                          View code
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="border-y border-zinc-800 bg-zinc-900/40"
-        variants={fadeUp}
-        transition={{ duration: 0.5, delay: 0.08 }}
-      >
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="mb-10 max-w-3xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">{timeWiseCaseStudy.label}</p>
-            <h2 className="mt-2 text-3xl font-semibold text-white md:text-5xl">{timeWiseCaseStudy.title}</h2>
-            <p className="mt-3 text-lg text-zinc-300">{timeWiseCaseStudy.subtitle}</p>
-            <p className="mt-6 leading-8 text-zinc-300">{timeWiseCaseStudy.overview}</p>
+                <div className="project-media">
+                  <button type="button" onClick={() => setPreview(project.image)} aria-label={`Open ${project.title} preview`}>
+                    <Image src={project.image} alt={`${project.title} preview`} width={1100} height={720} />
+                  </button>
+                  {project.secondaryImage && (
+                    <button type="button" onClick={() => setPreview(project.secondaryImage ?? null)} aria-label={`Open ${project.title} secondary preview`}>
+                      <Image src={project.secondaryImage} alt={`${project.title} secondary preview`} width={1100} height={720} />
+                    </button>
+                  )}
+                </div>
+              </motion.article>
+            ))}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-[1.05fr_0.95fr]">
-            <div className="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 to-black p-5 shadow-2xl shadow-black/20">
-              <div className="grid gap-4">
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => setPreview('/timewise-rebuilt1.jpg')}
-                  className="group overflow-hidden rounded-[28px] border border-zinc-800 bg-zinc-950 text-left"
-                >
-                  <div className="px-4 py-2 text-left text-xs uppercase tracking-[0.2em] text-zinc-400">Dashboard</div>
-                  <Image
-                    src="/timewise-rebuilt1.jpg"
-                    alt="TimeWise dashboard overview"
-                    width={1200}
-                    height={700}
-                    className="h-auto w-full object-cover transition group-hover:scale-[1.02]"
-                  />
-                </motion.button>
-
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.99 }}
-                  onClick={() => setPreview('/timewise-rebuilt2.jpg')}
-                  className="group overflow-hidden rounded-[28px] border border-zinc-800 bg-zinc-950 text-left"
-                >
-                  <div className="px-4 py-2 text-left text-xs uppercase tracking-[0.2em] text-zinc-400">Auth / Sign in</div>
-                  <Image
-                    src="/timewise-rebuilt2.jpg"
-                    alt="TimeWise sign in screen"
-                    width={1200}
-                    height={700}
-                    className="h-auto w-full object-cover transition group-hover:scale-[1.02]"
-                  />
-                </motion.button>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <motion.a
-                  href={timeWiseCaseStudy.links.live}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-zinc-900"
-                >
-                  Live demo
-                </motion.a>
-                <motion.a
-                  href={timeWiseCaseStudy.links.code}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="rounded-2xl border border-zinc-700 bg-zinc-900 px-5 py-3 text-sm font-medium text-zinc-100 hover:border-zinc-500"
-                >
-                  View code
-                </motion.a>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-7">
-                <h3 className="text-xl font-semibold text-white">The problem</h3>
-                <div className="mt-5 space-y-4 text-sm leading-7 text-zinc-300">
-                  {timeWiseCaseStudy.problem.map((item) => (
-                    <div key={item} className="flex gap-3">
-                      <span className="mt-2 h-2 w-2 rounded-full bg-white" />
-                      <p>{item}</p>
-                    </div>
+          <div className="subsection-heading spaced">
+            <h3>Sanitized Professional Case Studies</h3>
+          </div>
+          <div className="case-grid">
+            {caseStudies.map((caseStudy) => (
+              <motion.article variants={fadeUp} key={caseStudy.title} className="case-card">
+                <p className="eyebrow">{caseStudy.label}</p>
+                <h3>{caseStudy.title}</h3>
+                <p>{caseStudy.summary}</p>
+                <div className="tag-list">
+                  {caseStudy.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
                   ))}
                 </div>
-              </div>
-
-              <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-7">
-                <h3 className="text-xl font-semibold text-white">The solution</h3>
-                <div className="mt-5 space-y-4 text-sm leading-7 text-zinc-300">
-                  {timeWiseCaseStudy.solution.map((item) => (
-                    <div key={item} className="flex gap-3">
-                      <span className="mt-2 h-2 w-2 rounded-full bg-white" />
-                      <p>{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
-            <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-7">
-              <h3 className="text-xl font-semibold text-white">Architecture and product thinking</h3>
-              <div className="mt-5 space-y-4 text-sm leading-7 text-zinc-300">
-                {timeWiseCaseStudy.architecture.map((item) => (
-                  <div key={item} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-white" />
-                    <p>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 to-black p-7">
-              <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">Why it matters</p>
-              <h3 className="mt-3 text-xl font-semibold text-white">This project shows more than UI skills</h3>
-              <div className="mt-5 space-y-4 text-sm leading-7 text-zinc-300">
-                {timeWiseCaseStudy.impact.map((item) => (
-                  <div key={item} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-white" />
-                    <p>{item}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 rounded-3xl border border-zinc-800 bg-zinc-950 p-7">
-            <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">Next steps</p>
-                <h3 className="mt-3 text-2xl font-semibold text-white">Where I&apos;d take TimeWise next</h3>
-                <p className="mt-4 text-sm leading-7 text-zinc-300">
-                  I&apos;m treating TimeWise like a product, not just a finished school-style project. The next improvements are focused on making onboarding smoother and the system more useful for actual businesses.
-                </p>
-              </div>
-              <div className="space-y-4 text-sm leading-7 text-zinc-300">
-                {timeWiseCaseStudy.nextSteps.map((item) => (
-                  <div key={item} className="rounded-2xl border border-zinc-800 bg-zinc-900 px-4 py-4">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
+                <button type="button" className="btn secondary" onClick={() => setActiveCaseStudy(caseStudy)}>
+                  View Case Study
+                </button>
+              </motion.article>
+            ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        className="border-y border-zinc-800 bg-zinc-900/40"
-        variants={fadeUp}
-        transition={{ duration: 0.5, delay: 0.1 }}
-      >
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="max-w-2xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">How I work</p>
-            <h2 className="mt-2 text-3xl font-semibold text-white md:text-4xl">I build fast, but not carelessly</h2>
-            <p className="mt-4 leading-7 text-zinc-300">
-              My edge is speed plus practicality. I use AI to accelerate development, but I still own the architecture, the debugging, the deployment, and the product thinking behind the result.
-            </p>
-          </div>
+      <section id="trust" className="section">
+        <div className="site-container two-column">
+          <motion.div variants={fadeUp} className="section-heading">
+            <p className="eyebrow">Trust Signals</p>
+            <h2>Factual proof points, no invented testimonials.</h2>
+          </motion.div>
+          <motion.div variants={fadeUp} className="content-card">
+            <ul className="detail-list">
+              {trustSignals.map((signal) => (
+                <li key={signal}>{signal}</li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {Object.entries(stack).map(([label, items]) => (
-              <motion.div
-                key={label}
-                variants={fadeUp}
-                whileHover={{ y: -4, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 240, damping: 18 }}
-                className="rounded-3xl border border-zinc-800 bg-zinc-950 p-6"
-              >
-                <h3 className="text-lg font-semibold text-white">{label}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span key={item} className="rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1 text-sm text-zinc-300">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+      <section id="certifications" className="section alt-section">
+        <div className="site-container">
+          <motion.div variants={fadeUp} className="section-heading narrow">
+            <p className="eyebrow">Certifications</p>
+            <h2>Training across fundamentals, web development, and process improvement.</h2>
+          </motion.div>
+          <div className="cert-grid">
+            {certifications.map((certification) => (
+              <motion.div variants={fadeUp} key={certification} className="content-card cert-card">
+                {certification}
               </motion.div>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
-      <motion.section
-        className="mx-auto max-w-6xl px-6 py-20"
-        variants={fadeUp}
-        transition={{ duration: 0.5, delay: 0.12 }}
-      >
-        <div className="grid gap-8 rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 to-zinc-950 p-8 md:grid-cols-[1fr_auto] md:items-center">
+      <section id="contact" className="section contact-section">
+        <div className="site-container contact-card">
           <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">Next upgrade</p>
-            <h2 className="mt-2 text-3xl font-semibold text-white">Add an AI portfolio assistant</h2>
-            <p className="mt-4 max-w-2xl leading-7 text-zinc-300">
-              A chat panel can answer questions about your projects, your stack, and how you solved technical problems. It turns your portfolio from a static page into an interactive product.
-            </p>
+            <p className="eyebrow">Contact</p>
+            <h2>Let&apos;s build something useful.</h2>
+            <p>Open to full-time roles, implementation-heavy engineering work, and software projects that need practical product thinking.</p>
           </div>
-          <div className="rounded-3xl border border-zinc-800 bg-black/30 p-5 text-sm text-zinc-300">
-            <p className="font-medium text-white">Example prompts</p>
-            <div className="mt-4 space-y-2">
-              <div className="rounded-2xl border border-zinc-800 px-3 py-2">Explain TimeWise in simple terms</div>
-              <div className="rounded-2xl border border-zinc-800 px-3 py-2">What problems can Gipps solve?</div>
-              <div className="rounded-2xl border border-zinc-800 px-3 py-2">How does the multi-tenant setup work?</div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        id="contact"
-        className="border-t border-zinc-800"
-        variants={fadeUp}
-        transition={{ duration: 0.5, delay: 0.14 }}
-      >
-        <div className="mx-auto max-w-6xl px-6 py-20 text-center">
-          <p className="text-sm uppercase tracking-[0.2em] text-zinc-400">Contact</p>
-          <h2 className="mt-2 text-3xl font-semibold text-white md:text-4xl">Let&apos;s build something useful</h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-7 text-zinc-300">
-            I&apos;m open to full-time roles, freelance work, and opportunities to build software that solves real operational problems.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <motion.a
-              href="mailto:gsarinas17@gmail.com"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="rounded-2xl bg-white px-5 py-3 text-sm font-medium text-zinc-900"
-            >
-              Email me
-            </motion.a>
-            <motion.a
-              href="https://github.com/gippo05"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="rounded-2xl border border-zinc-700 px-5 py-3 text-sm font-medium text-zinc-100"
-            >
-              GitHub
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/gian-sarinas-clssyb-353b74202/"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="rounded-2xl border border-zinc-700 px-5 py-3 text-sm font-medium text-zinc-100"
-            >
+          <div className="contact-actions">
+            <a className="btn primary" href="mailto:gsarinas17@gmail.com">
+              Email
+            </a>
+            <a className="btn secondary" href="https://www.linkedin.com/in/gian-sarinas-clssyb-353b74202/">
               LinkedIn
-            </motion.a>
+            </a>
+            <a className="btn secondary" href="https://github.com/gippo05">
+              GitHub
+            </a>
           </div>
         </div>
-      </motion.section>
+      </section>
+
+      <footer className="site-footer">© 2026 Gian Sarinas. All rights reserved.</footer>
+
+      {activeCaseStudy && (
+        <div className="modal-backdrop" onClick={() => setActiveCaseStudy(null)}>
+          <motion.article
+            className="case-modal"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="modal-header">
+              <div>
+                <p className="eyebrow">{activeCaseStudy.label}</p>
+                <h2>{activeCaseStudy.title}</h2>
+              </div>
+              <button type="button" onClick={() => setActiveCaseStudy(null)}>
+                Close
+              </button>
+            </div>
+            <p className="modal-summary">{activeCaseStudy.summary}</p>
+            <div className="modal-grid">
+              <div>
+                <h3>Problem</h3>
+                <p>{activeCaseStudy.problem}</p>
+              </div>
+              <div>
+                <h3>My Role</h3>
+                <p>{activeCaseStudy.role}</p>
+              </div>
+            </div>
+            {activeCaseStudy.framework && (
+              <div className="modal-panel">
+                <h3>Framework</h3>
+                <ul className="compact-list">
+                  {activeCaseStudy.framework.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="modal-panel">
+              <h3>Actions Taken</h3>
+              <ul className="compact-list">
+                {activeCaseStudy.actions.map((action) => (
+                  <li key={action}>{action}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="modal-grid">
+              <div>
+                <h3>Impact</h3>
+                <p>{activeCaseStudy.impact}</p>
+              </div>
+              <div>
+                <h3>Confidentiality Note</h3>
+                <p>{activeCaseStudy.confidentialityNote}</p>
+              </div>
+            </div>
+          </motion.article>
+        </div>
+      )}
 
       {preview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6" onClick={() => setPreview(null)}>
+        <div className="modal-backdrop image-backdrop" onClick={() => setPreview(null)}>
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            className="image-modal"
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="w-full max-w-5xl"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
           >
-            <Image
-              src={preview}
-              alt="Preview"
-              width={1600}
-              height={900}
-              className="h-auto w-full rounded-2xl border border-zinc-800"
-            />
+            <Image src={preview} alt="Project preview" width={1600} height={1000} />
           </motion.div>
         </div>
       )}
